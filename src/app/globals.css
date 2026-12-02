@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --apple-bg: #ffffff;
+  --apple-surface: #f5f5f7;
+  --apple-nav: rgba(251, 251, 253, 0.82);
+  --apple-ink: #1d1d1f;
+  --apple-secondary: #6e6e73;
+  --apple-muted: #86868b;
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --apple-blue-dark: #2997ff;
+  --apple-border: rgba(0, 0, 0, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--apple-bg);
+  color: var(--apple-ink);
+  font-family:
+    var(--font-sans),
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    "Helvetica Neue",
+    sans-serif;
+  overflow-x: hidden;
+}
+
+@keyframes dragon-draw {
+  0% {
+    stroke-dashoffset: 1600;
+    opacity: 0.25;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes dragon-detail-draw {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes dragon-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.6deg);
+  }
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes aura-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -12px, 0) scale(1.06);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dragon-draw {
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: dragon-draw 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dragon-detail {
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: dragon-detail-draw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.animate-dragon-float {
+  animation: dragon-float 4.2s ease-in-out infinite;
+}
+
+.animate-orb-breathe {
+  animation: orb-breathe 2.6s ease-in-out infinite;
+}
+
+.animate-aura-drift {
+  animation: aura-drift 14s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dragon-draw,
+  .animate-dragon-detail,
+  .animate-dragon-float,
+  .animate-orb-breathe,
+  .animate-aura-drift,
+  .animate-fade-up {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
 }
